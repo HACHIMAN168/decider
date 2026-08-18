@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>随机决策器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>随机决策器</h1>
+    </header>
+
+    <section class="panel" aria-label="选项管理">
+      <div class="panel-head">
+        <h2>选项</h2>
+        <div class="panel-tools">
+          <button id="btn-batch-toggle" type="button" class="btn-outline">批量添加</button>
+          <button id="btn-clear-options" type="button" class="danger">清空全部</button>
+        </div>
+      </div>
+      <div class="add-row">
+        <input id="input-text" type="text" placeholder="输入选项，如：火锅" maxlength="100">
+        <input id="input-weight" type="number" min="1" step="1" value="1" aria-label="权重">
+        <button id="btn-add" type="button">添加</button>
+      </div>
+      <div id="batch-box" class="batch-box hidden">
+        <textarea id="batch-textarea" rows="4" placeholder="每行一个选项，权重默认 1"></textarea>
+        <button id="btn-batch-add" type="button">添加所有行</button>
+      </div>
+      <ul id="option-list" class="option-list"></ul>
+      <p id="options-empty" class="empty">暂无选项，请先添加</p>
+    </section>
+
+    <section class="panel" aria-label="快捷配置">
+      <div class="panel-head">
+        <h2>快捷配置</h2>
+        <div class="panel-tools">
+          <button id="btn-set-save-toggle" type="button" class="btn-outline">保存配置</button>
+          <button id="btn-sets-clear" type="button" class="danger">清空全部</button>
+        </div>
+      </div>
+      <div id="set-save-box" class="set-save-box hidden">
+        <input id="set-name-input" type="text" maxlength="20" placeholder="配置名称，如：周末吃什么" aria-label="配置名称">
+        <div class="set-save-btns">
+          <button id="btn-set-save-confirm" type="button">保存</button>
+          <button id="btn-set-save-cancel" type="button" class="btn-outline">取消</button>
+        </div>
+      </div>
+      <ul id="set-list" class="set-list"></ul>
+      <p id="sets-empty" class="empty">暂无保存的配置</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="决策模式">
+      <button type="button" class="mode-tab active" data-mode="quick">快速决策</button>
+      <button type="button" class="mode-tab" data-mode="wheel">转盘决策</button>
+      <button type="button" class="mode-tab" data-mode="coin">硬币决策</button>
+    </nav>
+
+    <section class="panel decide-panel" aria-label="决策">
+      <div id="mode-quick" class="decide-mode">
+        <button id="btn-decide" type="button" class="decide-btn" disabled>开始决策</button>
+        <div id="result" class="result hidden"></div>
+      </div>
+      <div id="mode-wheel" class="decide-mode hidden">
+        <div id="wheel-visual" class="wheel-visual hidden">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheel-canvas"></canvas>
+        </div>
+        <p id="wheel-empty" class="empty">暂无选项，请先添加</p>
+        <button id="btn-wheel-spin" type="button" class="decide-btn" disabled>开始转动</button>
+        <div id="wheel-result" class="result hidden"></div>
+      </div>
+      <div id="mode-coin" class="decide-mode hidden">
+        <p id="coin-hint" class="empty hidden"></p>
+        <div class="coin-stage">
+          <div id="coin" class="coin hidden">
+            <div class="coin-face coin-front"><span id="coin-front-text" class="coin-text"></span></div>
+            <div class="coin-face coin-back"><span id="coin-back-text" class="coin-text"></span></div>
+          </div>
+        </div>
+        <button id="btn-coin" type="button" class="decide-btn" disabled>抛硬币</button>
+        <div id="coin-result" class="result hidden"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="历史记录">
+      <div class="panel-head">
+        <h2>历史记录</h2>
+        <button id="btn-clear-history" type="button" class="danger">清空全部</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="history-empty" class="empty">暂无历史记录</p>
+    </section>
+  </main>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/random.js" defer></script>
+  <script src="js/wheel.js" defer></script>
+  <script src="js/coin.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
